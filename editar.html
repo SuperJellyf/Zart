@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Fluor XP — Webcore XP</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --xp-blue:#0a57b7;
+      --xp-blue-2:#2f7bd6;
+      --xp-title:#0051a3;
+      --xp-bg:#cfe6ff; 
+      --neon:#00ffcc;
+      --glass:#ffffff11;
+      --taskbar:#032a63;
+      --start-green:#6bb100;
+      --shadow: 0 8px 30px rgba(0,0,0,.45);
+      --noise-opacity: .06;
+      --vhs-color: rgba(255,255,255,.02);
+      --mono:"Courier New", monospace;
+      --ui:"Tahoma", "Segoe UI", sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ui);
+      background:
+        radial-gradient(1200px 600px at 10% 20%, rgba(255,255,255,.06), transparent 5%),
+        linear-gradient(180deg,#bfe5ff 0%, #cfe6ff 18%, #6db0ff 45%, #002a55 100%);
+      color:#003;
+      overflow:hidden;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* subtle wallpaper pattern */
+    .wallpaper {
+      position:fixed; inset:0; z-index:-3;
+      background-image:
+        linear-gradient(transparent 96%, rgba(255,255,255,.02) 96%),
+        linear-gradient(90deg, rgba(255,255,255,.02) 96%, transparent 96%);
+      background-size: 100% 40px, 40px 100%;
+      opacity:.8;
+      pointer-events:none;
+      mix-blend-mode:overlay;
+    }
+
+    /* VHS / grain overlay for webcore */
+    .grain {
+      position:fixed; inset:0; z-index:9998;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.01), rgba(255,255,255,.01) 1px, transparent 1px, transparent 3px);
+      opacity:.12;
+      pointer-events:none;
+      mix-blend-mode: overlay;
+    }
+    .scanlines {
+      position:fixed; inset:0; z-index:9997;
+      background: linear-gradient(rgba(0,0,0,.02), rgba(0,0,0,.02));
+      background-size:100% 4px;
+      pointer-events:none;
+      opacity:.08;
+    }
+
+    /* -------------------------
+       Ventana estilo XP
+       ------------------------- */
+    .ventana {
+      width:420px;
+      min-height:220px;
+      background: linear-gradient(180deg,#fdfefe,#dfefff);
+      border:4px solid rgba(2,52,154,.95);
+      border-radius:6px;
+      box-shadow: var(--shadow), 0 0 40px rgba(0,170,255,.08);
+      position:absolute;
+      left:60px;
+      top:60px;
+      overflow:hidden;
+      user-select:none;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+
+    .ventana:active { transform: translateY(-2px); box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+
+    /* titlebar XP */
+    .titlebar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:6px 8px;
+      background: linear-gradient(180deg,var(--xp-title),var(--xp-blue));
+      color:white;
+      font-weight:bold;
+      font-family:var(--ui);
+      cursor:move;
+      border-bottom:2px solid rgba(0,0,0,.12);
+    }
+    .title-text { display:flex; gap:8px; align-items:center; }
+    .title-text img{ width:18px; height:18px; filter: drop-shadow(0 1px 0 rgba(0,0,0,.3)); }
+    .title-controls { display:flex; gap:6px; align-items:center; }
+    .title-controls .tc{
+      width:22px; height:18px; display:inline-flex; align-items:center; justify-content:center;
+      border-radius:2px; background:rgba(255,255,255,.06); color:white; font-weight:bold; cursor:pointer;
+    }
+    .title-controls .tc.close { background:linear-gradient(#ff6b6b,#ff3b3b); color:#fff; box-shadow: inset 0 -2px rgba(0,0,0,.15); }
+
+    .contenido {
+      padding:14px;
+      text-align:center;
+      font-family:var(--mono);
+      color:#012;
+    }
+
+    .contenido h1 { margin:4px 0 8px; font-size:22px; color:var(--xp-blue-2); text-shadow:0 1px 0 rgba(255,255,255,.6); }
+    .contenido p { margin:0 0 10px; color:#123; font-size:13px; }
+
+    /* gif */
+    .gif {
+      width:220px; height:auto; margin:8px auto; display:block; border:2px solid rgba(0,0,0,.05);
+      filter: drop-shadow(0 6px 18px rgba(0,170,255,.06)) hue-rotate(20deg) saturate(120%);
+      animation: hue 8s linear infinite;
+    }
+    @keyframes hue{ 0%{filter:hue-rotate(0deg)} 50%{filter:hue-rotate(180deg)} 100%{filter:hue-rotate(360deg)} }
+
+    /* Botón estilo XP */
+    .btn-xp {
+      display:inline-block;
+      background: linear-gradient(#ffffff,#dbe9ff);
+      border:1px solid rgba(0,0,0,.12);
+      padding:8px 12px;
+      border-radius:3px;
+      cursor:pointer;
+      font-weight:bold;
+      box-shadow: 0 1px 0 #fff inset;
+    }
+    .btn-xp:active{ transform:translateY(1px) }
+
+    /* caja de alerta (sistema) estilo modal */
+    .mensaje-sistema {
+      position:fixed; left:50%; top:26%; transform:translateX(-50%);
+      background: linear-gradient(180deg,#fff,#e9f2ff);
+      border:3px solid #0fa8ff; padding:18px; min-width:320px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      z-index:9999; display:none; border-radius:6px;
+      font-family:var(--ui);
+    }
+    .mensaje-sistema button{ margin-top:12px; background:var(--xp-blue); color:white; padding:6px 12px; border:none; border-radius:3px; cursor:pointer }
+
+    /* saltadora - gif que rebota (mejor control) */
+    #saltadora{
+      position:absolute; width:150px; height:auto; pointer-events:none; z-index:98;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.4));
+    }
+
+    /* iconos estilo escritorio */
+    .icono {
+      position:absolute; width:70px; text-align:center; color:#003;
+      font-size:12px; cursor:pointer;
+    }
+    .icono img{ width:48px; height:48px; display:block; margin:0 auto 6px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+
+    /* -------------------------
+       Barra de tareas estilo XP
+       ------------------------- */
+    .taskbar {
+      position:fixed; left:0; right:0; bottom:0; height:46px; background: linear-gradient(180deg,var(--taskbar), #021a46);
+      display:flex; align-items:center; gap:8px; padding:4px 8px; z-index:1000;
+      box-shadow: 0 -6px 24px rgba(0,0,0,.55);
+      border-top:1px solid rgba(255,255,255,.03);
+    }
+
+    .start {
+      display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:4px; cursor:pointer;
+      background: linear-gradient(#7edb3a,#5fb20f); box-shadow: inset 0 -2px rgba(0,0,0,.15);
+      color:white; font-weight:bold;
+      user-select:none;
+    }
+    .start img { width:20px; height:20px; transform:translateY(-1px) }
+    .quick {
+      display:flex; gap:6px; align-items:center; margin-left:12px;
+    }
+    .quick .qbtn{ width:36px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:3px; background:linear-gradient(#f5f8ff,#d7e9ff); border:1px solid rgba(0,0,0,.06); cursor:pointer; }
+    .tray { margin-left:auto; display:flex; gap:10px; align-items:center; color:#fff; font-size:12px; opacity:.95; margin-right:12px; }
+    .clock { background:linear-gradient(#0f3c7a,#032a63); padding:6px 8px; border-radius:3px; font-weight:bold; }
+
+    /* Start menu */
+    .startmenu {
+      position:fixed; left:8px; bottom:54px; width:320px; background:linear-gradient(#ffffff,#eaf3ff);
+      border:3px solid rgba(1,68,160,.95); box-shadow: 0 18px 45px rgba(0,0,0,.6); padding:10px; display:none; border-radius:6px;
+      font-family:var(--ui); z-index:1001;
+    }
+    .startmenu h4 { margin:4px 0 8px; color:var(--xp-title) }
+    .startmenu .tile { display:flex; gap:8px; align-items:center; padding:6px; border-radius:4px; cursor:pointer; margin-bottom:6px; }
+    .startmenu .tile:hover{ background:linear-gradient(#f0f8ff,#dbeeff) }
+
+    /* responsive small */
+    @media (max-width:640px){ .ventana{ left:12px; top:12px; width:88% } .startmenu{ left:8px; width:86% } }
+
+    /* small webcore glitch text */
+    .glitch {
+      position:relative; display:inline-block; color:var(--xp-blue-2); font-weight:bold;
+      text-shadow: 0 0 8px rgba(0,170,255,.12);
+    }
+    .glitch::after, .glitch::before{
+      content:attr(data-text);
+      position:absolute; left:0; top:0; width:100%; opacity:.6; mix-blend-mode:screen;
+      clip-path: polygon(0 0,100% 0,100% 45%,0 45%);
+    }
+    .glitch::before{ transform:translate(2px,-1px) skewX(-6deg) ; color:#ff6b6b; opacity:.25 }
+    .glitch::after{ transform:translate(-2px,1px) skewX(6deg); color:#00ffcc; opacity:.25; clip-path: polygon(0 55%,100% 55%,100% 100%,0 100%); }
+
+  </style>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ventana" id="ventana" role="dialog" aria-label="Fluor.exe">
+    <div class="titlebar" id="titlebar">
+      <div class="title-text">
+        <img src="https://i.imgur.com/7b0sXgk.png" alt="icono-fluor" />
+        <span>Fluor.exe</span>
+      </div>
+      <div class="title-controls">
+        <div class="tc" id="minBtn" title="Minimizar">—</div>
+        <div class="tc" id="maxBtn" title="Maximizar">◻</div>
+        <div class="tc close" id="closeBtn" title="Cerrar">✕</div>
+      </div>
+    </div>
+
+    <div class="contenido">
+      <h1 class="glitch" data-text="🌐 Fluor">🌐 Fluor</h1>
+      <p>Viva el webcore · estética XP ✨</p>
+
+      <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap">
+        <img src="https://i.imgur.com/3ZzQZ4F.gif" alt="glitch" class="gif" />
+        <div style="max-width:160px;text-align:left">
+          <button class="btn-xp" onclick="activarRitual()">Botón inútil</button>
+          <div style="height:8px"></div>
+        </div>
+      </div>
+
+      <p style="margin-top:10px"><span id="reloj" style="font-weight:bold"></span></p>
+    </div>
+  </div>
+
+  <div class="icono" style="top:24px; left:18px" title="Mi Fluor">
+    <img src="https://cdn-icons-png.flaticon.com/512/888/888859.png" alt="mi-fluor" />
+    <div>Mi Fluor</div>
+  </div>
+
+  <div class="icono" style="top:110px; left:18px" title="Papelera">
+    <img src="https://cdn-icons-png.flaticon.com/512/103/103085.png" alt="papelera" />
+    <div>Papelera</div>
+  </div>
+
+  <!-- Imagen saltadora -->
+  <img src="raf_360x360_075_t_fafafa_ca443f4786-removebg-preview.png" id="saltadora" alt="saltadora" style="left:180px; top:120px" />
+
+  <!-- Mensaje sistema (modal) -->
+  <div class="mensaje-sistema" id="mensaje" role="alertdialog" aria-hidden="true">
+    <p style="font-weight:bold">⚠️ ¡Has liberado una entidad digital! ⚠️</p>
+    <div style="font-size:13px;margin-top:6px;color:#014;">No recomendable para almas sensibles.</div>
+    <button onclick="cerrarMensaje()">Cerrar</button>
+  </div>
+
+  <div class="taskbar" role="navigation" aria-label="Barra de tareas">
+    <div class="start" id="startBtn">
+      <img src="https://i.imgur.com/5b6bF6x.png" alt="start" />
+      Inicio
+    </div>
+
+    <div class="quick" aria-hidden="true">
+      <div class="qbtn" title="Explorador"><img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" style="width:16px;height:16px"></div>
+      <div class="qbtn" title="Navegador"><img src="https://cdn-icons-png.flaticon.com/512/888/888847.png" style="width:16px;height:16px"></div>
+      <div class="qbtn" title="Reproductor"><img src="https://cdn-icons-png.flaticon.com/512/727/727245.png" style="width:16px;height:16px"></div>
+    </div>
+
+    <div class="tray">
+      <div title="Conexión">🌐</div>
+      <div title="Volumen">🔊</div>
+      <div class="clock" id="horaXP" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="startmenu" id="startmenu" role="menu" aria-hidden="true">
+    <h4>Inicio</h4>
+    <div class="tile" onclick="activarInicio()">
+      <img src="https://cdn-icons-png.flaticon.com/512/565/565547.png" style="width:28px;height:28px">
+      <div>
+        <div style="font-weight:bold">FluorOS XP</div>
+        <div style="font-size:12px;color:#246">Interdimensional · Beta</div>
+      </div>
+    </div>
+
+    <div class="tile" onclick="document.querySelector('.ventana').style.display='block';">
+      <img src="https://cdn-icons-png.flaticon.com/512/888/888859.png" style="width:28px;height:28px">
+      <div>
+        <div style="font-weight:bold">Explorar Fluor</div>
+        <div style="font-size:12px;color:#246">Abre la ventana principal</div>
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid rgba(0,0,0,.06);margin:8px 0">
+
+    <div style="font-size:12px;color:#234">Sugerencias</div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn-xp" onclick="document.getElementById('mensaje').style.display='block'">Ritual</button>
+      <button class="btn-xp" onclick="document.getElementById('saltadora').style.display='none'">Ocultar sprite</button>
+    </div>
+  </div>
+
+  <script>
+   
+    function actualizarReloj(){
+      const ahora = new Date();
+      const opts = { hour:'2-digit', minute:'2-digit', second:'2-digit' };
+      const t = ahora.toLocaleTimeString([], opts);
+      document.getElementById('reloj').textContent = t;
+      document.getElementById('horaXP').textContent = ahora.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    }
+    setInterval(actualizarReloj, 1000);
+    actualizarReloj();
+
+   
+    const salt = document.getElementById('saltadora');
+    let x = 180, y = 120, dx = 2.8, dy = 2.6;
+    function mover(){
+      const w = window.innerWidth - (salt.width || 150);
+      const h = window.innerHeight - (salt.height || 150) - 60;
+      x += dx; y += dy;
+      if(x < 0 || x > w) dx *= -1;
+      if(y < 0 || y > h) dy *= -1;
+      salt.style.left = Math.max(6, x) + 'px';
+      salt.style.top = Math.max(6, y) + 'px';
+      requestAnimationFrame(mover);
+    }
+    mover();
+
+    // Ventana draggable (titlebar)
+    (function(){
+      const win = document.getElementById('ventana');
+      const bar = document.getElementById('titlebar');
+      let dragging=false, ox=0, oy=0, sx=0, sy=0;
+      bar.addEventListener('pointerdown', e=>{
+        dragging=true;
+        ox = e.clientX; oy = e.clientY;
+        const rect = win.getBoundingClientRect();
+        sx = rect.left; sy = rect.top;
+        bar.setPointerCapture(e.pointerId);
+      });
+      window.addEventListener('pointermove', e=>{
+        if(!dragging) return;
+        let nx = sx + (e.clientX - ox), ny = sy + (e.clientY - oy);
+        // keep on screen
+        nx = Math.max(6, Math.min(nx, window.innerWidth - win.offsetWidth - 6));
+        ny = Math.max(6, Math.min(ny, window.innerHeight - win.offsetHeight - 56));
+        win.style.left = nx + 'px'; win.style.top = ny + 'px';
+      });
+      window.addEventListener('pointerup', e=>{
+        dragging=false;
+      });
+    })();
+
+  
+    const ventana = document.querySelector('.ventana');
+    document.getElementById('minBtn').onclick = () => {
+      ventana.style.display = (ventana.style.display === 'none') ? 'block' : 'none';
+    };
+    let maximized = false;
+    document.getElementById('maxBtn').onclick = () => {
+      if(!maximized){
+        ventana.dataset.prev = JSON.stringify({left:ventana.style.left,top:ventana.style.top,width:ventana.style.width});
+        ventana.style.left = '6px'; ventana.style.top = '6px';
+        ventana.style.width = (window.innerWidth - 12) + 'px';
+        ventana.style.transform = 'none';
+        maximized = true;
+      } else {
+        const p = JSON.parse(ventana.dataset.prev || '{}');
+        ventana.style.left = p.left || '60px'; ventana.style.top = p.top || '60px';
+        ventana.style.width = p.width || '420px';
+        maximized = false;
+      }
+    };
+    document.getElementById('closeBtn').onclick = () => {
+      ventana.style.display = 'none';
+      // XP-feel alert
+      setTimeout(()=> alert('💀 Fluor.exe se ha cerrado.'), 60);
+    };
+
+    // Ritual / sonido
+    const audio = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_1b7dbe6d1b.mp3?filename=glitch-3-103290.mp3");
+    function activarRitual(){
+      try { audio.currentTime = 0; audio.play(); } catch(e){}
+      const msg = document.getElementById('mensaje');
+      msg.style.display = 'block';
+      msg.setAttribute('aria-hidden','false');
+    }
+    function cerrarMensaje(){
+      const msg = document.getElementById('mensaje');
+      msg.style.display = 'none';
+      msg.setAttribute('aria-hidden','true');
+    }
+    window.cerrarMensaje = cerrarMensaje;
+    window.activarRitual = activarRitual;
+
+    // Start menu toggle
+    const startBtn = document.getElementById('startBtn');
+    const startmenu = document.getElementById('startmenu');
+    startBtn.addEventListener('click', e=>{
+      const show = getComputedStyle(startmenu).display === 'none';
+      startmenu.style.display = show ? 'block' : 'none';
+    });
+    // close start menu if click outside
+    document.addEventListener('click', e=>{
+      if(!startmenu.contains(e.target) && !startBtn.contains(e.target)) startmenu.style.display = 'none';
+    });
+
+    // Activar inicio (botón de start menu tile)
+    function activarInicio(){
+      alert("🚀 Bienvenido a FluorOS XP\nSistema operativo interdimensional cargando...\nVersión 0x0A Beta");
+    }
+    window.activarInicio = activarInicio;
+
+    // pequeños toques de "webcore" al pasar el cursor por la ventana
+    ventana.addEventListener('mouseenter', ()=> ventana.style.boxShadow = '0 20px 60px rgba(0,170,255,.15)');
+    ventana.addEventListener('mouseleave', ()=> ventana.style.boxShadow = '');
+
+    // accesibilidad: permitir cerrar con ESC
+    document.addEventListener('keydown', e=>{
+      if(e.key === 'Escape'){ cerrarMensaje(); startmenu.style.display = 'none'; }
+    });
+
+    // evita selección molesta
+    document.addEventListener('dragstart', e=> e.preventDefault());
+  </script>
+</body>
+</html>

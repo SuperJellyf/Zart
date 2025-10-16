@@ -1,0 +1,68 @@
+body {
+  background-image: url("tuvieja.jpg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center top;
+  height: 500vh;
+  margin: 0;
+  padding: 0;
+}
+
+.ventana {
+  width: 900px;
+  border: 3px solid #0000ff;
+  background-color: #c0c0c0;
+  box-shadow: 5px 5px 0px #000;
+  margin: auto;
+}
+
+.barra-superior {
+  background-color: #000080;
+  color: rgb(219, 55, 55);
+  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.titulo {
+  font-weight: bold;
+}
+
+.botones .btn {
+  background-color: #8b8b8b;
+  color: white;
+  border: 1px solid #000;
+  margin-left: 2px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.contenido {
+  padding: 15px;
+  background-image: url("weird-core.gif");
+  background-repeat: no-repeat;
+  background-position: top right, bottom left;
+  background-size: 150px 150px;
+}
+
+h1 {
+  font-size: 24px;
+  color: #ff00ff;
+  text-shadow: 1px 1px 0 #000;
+}
+
+marquee {
+  font-size: 18px;
+  background-color: #ffff00;
+  color: #000;
+  padding: 5px;
+  border: 2px dashed #ff0000;
+  margin-top: 10px;
+}
+
+.gif {
+  width: 100%;
+  margin-top: 10px;
+  border: 2px solid #000;
+}

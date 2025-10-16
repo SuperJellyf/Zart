@@ -1,0 +1,99 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background-image: url(SPOILER_07f2a120ff07834aa058d7fcb4f5c022.jpg);
+  color:#e09334; /* texto general claro */
+  padding: 20px;
+}
+
+.panel {
+  width: 80%;
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 60px 40px;
+  background: rgba(45, 45, 45, 0.9);
+  color: #f19a2f; 
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  font-family: "Poppins", sans-serif;
+  text-align: left;
+  min-height: 500px;
+}
+
+.panel h1, .panel h2, .panel h3 {
+  color: #ff9009; 
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.5rem;
+}
+
+.panel p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #ff8b06; 
+}
+
+#volume-control {
+  width: 200px;
+  margin-left: 10px;
+  vertical-align: middle;
+  accent-color: #c1e1ff; /* celeste pastel más sólido */
+}
+
+#music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  color: #fff9f9;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#music-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.creditososcarz {
+ position: fixed;
+  bottom: 35px; /* centrado verticalmente con el botón */
+  right: 95px; /* separadito del botón */
+  color: #f5013a;
+  font-size: 0.9rem;
+}
+
+.galeria img {
+  width: 150px;
+  height: auto;
+  object-fit: cover;
+}
+
+.galeria .obra p {
+  color: #f5af2e; 
+}
+
+#testimonios {
+  color: hsl(41, 100%, 58%); 
+}
+
+#obras {
+  color: #ffe6b3; 
+}

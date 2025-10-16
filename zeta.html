@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeta</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zeta.css" />
+  <style>
+    body {
+      animation: backgroundShift 20s ease-in-out infinite alternate;
+    }
+
+    h2 {
+      border-bottom: 1px solid #555;
+      padding-bottom: 5px;
+      margin-top: 40px;
+    }
+
+    .panel {
+      max-width: 900px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .panel:hover {
+      transform: scale(1.01);
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .obra img {
+      width: 100%;
+      border-radius: 15px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .obra img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+    }
+
+    .obra p {
+      font-size: 0.9rem;
+      color: #ddd;
+    }
+
+    blockquote {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid #888;
+      margin: 20px 0;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-style: italic;
+    }
+
+    #contacto li {
+      list-style: none;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      display: inline-block;
+    }
+
+    /* botón de música chill */
+    #music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-size: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255,255,255,0.2);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    #music-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+
+    #volume-control {
+      position: fixed;
+      bottom: 20px;
+      right: 80px;
+      width: 100px;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+
+    #volume-control:hover {
+      opacity: 1;
+    }
+
+    .creditososcar {
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin-top: 30px;
+    }
+
+    /* animación parallax suave */
+    .panel {
+      perspective: 1000px;
+    }
+
+    .galeria {
+      transform-style: preserve-3d;
+      animation: slowTilt 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowTilt {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(3deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>Panel de Información</h2>
+    <ul>
+      <li>¡Holii! 👋 Soy Zetacraft_MC (Zeta) :D ✨
+Soy la owner de ZART, un server que nació con la idea de crear una comunidad de arte donde la gente pueda mejorar sus dibujos, compartir su progreso y conocer a otras personas con los mismos gustos y hobbies 🎨
+Mi estilo de dibujo suele ser anime, aunque cuando trabajo en tradicional a veces trabajo con estilos algo más realistas :D</li>
+    </ul>
+
+  <section id="obras">
+    <h2>Obras seleccionadas</h2>
+    <div class="galeria">
+      <article class="obra">
+        <img src="Ilustracion_sin_titulo.webp"/>
+        <p>Es un dibujo creado para el youtuber @SoyDemon para celebrar el que hubiera llegado a los seis mil subscriptores en youtube, donde sale su skin de roblox con su mascota y de fondo oscar y yo</p>
+      </article>
+      <article class="obra">
+        <img src="EDD1FB6E-6F92-47FF-BF4F-11DA409114EF-1.webp"/>
+        <p>es un ojo dibujado en tonos rojizos para el reto del goretober de 2025 donde la temática era "eyes"</p>
+      </article>
+      <article class="obra">
+        <img src="552D2444-534F-4B25-8850-F7DF4BA2BFAD.webp"/>
+        <p>dibujo de sally face realizado para la temática de la semana dos del server "terror"</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="testimonios">
+    <h2>Testimonios</h2>
+    <blockquote>“Zeta tiene una sensibilidad única para capturar emociones en sus trazos. Su evolución como artista es testimonio de su dedicación.” — Miembro de ZART</blockquote>
+    <blockquote>“Cada obra tiene una historia, y Zeta sabe cómo contarla sin palabras.” — Crítica anónima</blockquote>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <li>Discord: zetacraft_mc</li>
+  </section>
+
+  <button id="music-btn">🎵</button>
+  <input type="range" id="volume-control" min="0" max="1" step="0.01" value="0.5">
+  <audio id="music" src="Cancionsinnombrequemegustacomosuenaterminada.mp3"></audio>
+  <p class="creditososcarz">Cancion Creada por Oscar</p>
+  </div>
+
+  <script src="zeta.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  let buffer = "";
+  const trigger = "future";
+
+  const style = document.createElement("style");
+  style.id = "cyberpunk-style";
+  style.textContent = `
+    @keyframes pulse {
+      0%, 100% { text-shadow: 0 0 5px #f00, 0 0 20px #f00, 0 0 40px #900; }
+      50% { text-shadow: 0 0 10px #f00, 0 0 30px #f00, 0 0 60px #900; }
+    }
+
+    body.cyberpunk {
+      background: radial-gradient(circle at 50% 50%, #200 0%, #000 80%);
+      color: #f00;
+      font-family: 'Share Tech Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.6s ease;
+    }
+
+    body.cyberpunk h1, 
+    body.cyberpunk h2, 
+    body.cyberpunk h3, 
+    body.cyberpunk p, 
+    body.cyberpunk a {
+      color: #f00;
+      text-shadow: 0 0 8px #f00, 0 0 20px #900;
+      animation: pulse 2s infinite;
+    }
+
+    body.cyberpunk a:hover {
+      color: #ff5555;
+      text-shadow: 0 0 10px #f33, 0 0 25px #900;
+    }
+
+    body.cyberpunk::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 0, 0, 0.04) 0px,
+        rgba(255, 0, 0, 0.04) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    .hud-message {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(20, 0, 0, 0.8);
+      border: 1px solid #f00;
+      padding: 10px 15px;
+      font-size: 13px;
+      color: #f00;
+      text-shadow: 0 0 10px #f00;
+      box-shadow: 0 0 20px #900;
+      font-family: 'Share Tech Mono', monospace;
+      z-index: 9999;
+      border-radius: 6px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .hud-message.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+  `;
+
+  function showHUD(text) {
+    const msg = document.createElement("div");
+    msg.className = "hud-message";
+    msg.textContent = text;
+    document.body.appendChild(msg);
+    setTimeout(() => msg.classList.add("show"), 50);
+    setTimeout(() => msg.remove(), 3500);
+  }
+
+  function toggleCyberpunk() {
+    const isActive = document.body.classList.toggle("cyberpunk");
+    if (isActive) {
+      document.head.appendChild(style);
+      showHUD(">> SYSTEM MODE: CYBER RED ONLINE");
+      console.log("🔥 CYBER-RED MODE ACTIVADO 🔥");
+    } else {
+      style.remove();
+      showHUD(">> SYSTEM MODE: NORMAL RESTORED");
+      console.log("Modo normal restaurado.");
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key.length === 1) {
+      buffer += e.key.toLowerCase();
+      if (buffer.endsWith(trigger)) {
+        toggleCyberpunk();
+        buffer = "";
+      }
+      if (buffer.length > trigger.length) {
+        buffer = buffer.slice(-trigger.length);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>

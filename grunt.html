@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tablón de Investigación — Caso X</title>
+  <link rel="stylesheet" href="grunt.css">
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="room">
+    <header class="header">
+      <h1>Departamento de Asuntos de Mounstros — Caso X</h1>
+      <button id="addItem">+ Añadir Evidencia</button>
+    </header>
+
+    <main class="board" id="board">
+      <div class="note photo" style="left:60px;top:40px;">
+        <img src="https://picsum.photos/200/150?grayscale" alt="sospechoso">
+        <div class="label">Sospechoso #1</div>
+        <div class="pin"></div>
+      </div>
+
+      <div class="note document" style="left:320px;top:120px;">
+        <p>Última ubicación conocida: Calle 9 y Central, 22:40hs.</p>
+        <div class="pin"></div>
+      </div>
+
+      <div class="note string" style="left:160px;top:280px;">
+        <p>Conexión con la víctima confirmada.</p>
+        <div class="pin"></div>
+      </div>
+    </main>
+
+    <footer class="footer">Archivo confidencial</footer>
+  </div>
+
+  <script>
+    (function(){
+      const board = document.getElementById('board');
+      const addBtn = document.getElementById('addItem');
+
+      function makeDraggable(el){
+        el.addEventListener('pointerdown', start);
+        function start(e){
+          e.preventDefault();
+          const rect = board.getBoundingClientRect();
+          const offsetX = e.clientX - el.offsetLeft - rect.left;
+          const offsetY = e.clientY - el.offsetTop - rect.top;
+          function move(ev){
+            el.style.left = (ev.clientX - offsetX - rect.left) + 'px';
+            el.style.top  = (ev.clientY - offsetY - rect.top) + 'px';
+          }
+          function stop(){
+            window.removeEventListener('pointermove', move);
+            window.removeEventListener('pointerup', stop);
+          }
+          window.addEventListener('pointermove', move);
+          window.addEventListener('pointerup', stop);
+        }
+      }
+
+      document.querySelectorAll('.note').forEach(makeDraggable);
+
+      addBtn.addEventListener('click', ()=>{
+        const n = document.createElement('div');
+        n.className = 'note document';
+        n.style.left = Math.random()*400 + 'px';
+        n.style.top = Math.random()*200 + 'px';
+        n.innerHTML = `<p>Nuevo apunte...</p><div class='pin'></div>`;
+        board.appendChild(n);
+        makeDraggable(n);
+      });
+    })();
+    
+  </script>
+  <button class="archivo-policial" data-title="Ficha del Agente G" aria-haspopup="dialog">
+  <div class="mini-photo" aria-hidden="true"></div>
+  <div class="meta">
+    <div class="titulo">Ficha Policial</div>
+    <div class="sub">Informe— 22/10/2025</div>
+  </div>
+  <span class="open-hint">Abrir</span>
+</button>
+
+<!-- Modal (puedes dejarlo al final del body) -->
+<div id="archivoModal" class="archivo-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="archivo-modal__panel" role="document">
+    <button class="archivo-modal__close" aria-label="Cerrar archivo">✕</button>
+    <header class="archivo-modal__head">
+      <h2 id="archivoModalTitle">Ficha Policial —</h2>
+      <p class="meta-small"></p>
+    </header>
+
+    <section class="archivo-modal__body" id="archivoModalBody">
+      <img class="sospechoso" src="image (1).png" alt="Foto sospechoso">
+<div class="sobregrunt">
+  <h2>🗂️ ARCHIVO PERSONAL — AGENCIA CENTRAL ASUNTOS DE MOUNSTROS</h2>
+  <p><strong>Clasificación:</strong> Confidencial<br>
+  <strong>Referencia de archivo:</strong> AG-017-GRUNT</p>
+
+  <hr>
+
+  <p><strong>Nombre del agente:</strong> Grunt<br>
+  <strong>Edad:</strong> 17 años<br>
+  <strong>Tipo de arte predominante:</strong> Tradicional (lápiz, tinta y técnica manual)</p>
+
+  <h3>Resumen de perfil</h3>
+  <p>El agente Grunt es un joven con inclinaciones artísticas notables, caracterizado por una observación minuciosa del entorno y una imaginación activa. 
+  Suele pasar largos periodos analizando, dibujando y construyendo narrativas complejas, lo que le ha otorgado una visión única para detectar patrones y elaborar teorías inusuales, útiles en casos donde la intuición supera la evidencia tangible.</p>
+
+  <p>De naturaleza reservada, Grunt prefiere ambientes tranquilos y silenciosos, acompañados de una taza de café y un buen manga. 
+  Su rutina suele incluir sesiones prolongadas de dibujo, en las que plasma ideas o escenas inspiradas tanto en la realidad como en su mundo interior.</p>
+
+  <p>A pesar de su talento, muestra cierta aversión hacia el proceso de coloreado, considerándolo tedioso o carente de emoción. 
+  Sus mayores enemigos: el ruido constante, la gente borde y las burlas sin sentido. 
+  En situaciones de estrés social, tiende a aislarse, aunque conserva un humor sutil y una curiosidad persistente por comprender el comportamiento humano.</p>
+
+  <h3>Observaciones del departamento</h3>
+  <p>El agente Grunt presenta un perfil introspectivo, con un alto potencial creativo y una capacidad para el análisis simbólico fuera de lo común. 
+  Se recomienda mantenerlo en tareas de observación, documentación o elaboración de bocetos de sospechosos, evitando asignaciones en entornos ruidosos o excesivamente sociales.</p>
+
+  <p>Su apego al café ha sido registrado como “rasgo distintivo de enfoque”, aunque se aconseja moderar la dosis.</p>
+
+  <h3>Evaluación general</h3>
+  <ul>
+    <li><strong>Creatividad:</strong> Alta</li>
+    <li><strong>Disciplina:</strong> Variable</li>
+    <li><strong>Tolerancia al entorno:</strong> Baja en presencia de ruido</li>
+    <li><strong>Lealtad al equipo:</strong> Probada</li>
+    <li><strong>Potencial artístico e investigativo:</strong> Elevado</li>
+  </ul>
+
+  <h3>Nota final</h3>
+  <blockquote>“Grunt no es solo un dibujante — es un testigo del detalle, un cronista silencioso que observa donde los demás miran sin ver.”</blockquote>
+</div>
+
+    <footer class="archivo-modal__foot">
+      <button class="btn-ghost" id="downloadFake">Descargar (PDF)</button>
+      <button class="btn-primary" id="closeModal">Cerrar</button>
+    </footer>
+  </div>
+</div>
+
+<!-- JS mínimo (colocar antes de </body>) -->
+<script>
+  
+  (function(){
+    const archivo = document.querySelector('.archivo-policial');
+    const modal = document.getElementById('archivoModal');
+    const modalTitle = document.getElementById('archivoModalTitle');
+    const downloadBtn = document.getElementById('downloadFake');
+    const closeBtns = document.querySelectorAll('.archivo-modal__close, #closeModal');
+
+    function openModal(e){
+      const title = archivo.getAttribute('data-title') || 'Archivo policial';
+      modalTitle.textContent = title;
+      modal.setAttribute('aria-hidden','false');
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      // enfoca el modal para accesibilidad
+      modal.querySelector('.archivo-modal__panel').focus();
+    }
+
+    function closeModal(){
+      modal.setAttribute('aria-hidden','true');
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+      archivo.focus();
+    }
+
+    archivo.addEventListener('click', openModal);
+    archivo.addEventListener('keydown', (e)=> { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); } });
+
+    closeBtns.forEach(b => b.addEventListener('click', closeModal));
+
+    // Simula descarga (puedes reemplazar por URL real)
+    downloadBtn.addEventListener('click', ()=> {
+      alert("no funciona bro pero puedes fingir que si");
+    });
+
+    // cerrar al hacer click fuera del panel
+    modal.addEventListener('click', (e)=> {
+      if(e.target === modal) closeModal();
+    });
+    
+  })();
+</script>
+ <style>
+    #playButton {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #808080;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    #playButton:hover {
+      background-color: #3d3d3d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botón -->
+  <button id="playButton">🎵 Reproducir Música</button>
+
+  <!-- Script -->
+  <script>
+    // Crea un objeto de audio
+    const audio = new Audio("Cool Vibes.mp3"); // <- Cambia esto por tu archivo
+
+    // Botón
+    const button = document.getElementById('playButton');
+
+    // Evento click
+    button.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        button.textContent = '⏸️ Pausar Música';
+      } else {
+        audio.pause();
+        button.textContent = '🎵 Reproducir Música';
+      }
+    });
+  </script>
+
+</body>
+</html>
+</body>
+</html>
